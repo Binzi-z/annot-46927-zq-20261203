@@ -1,0 +1,23 @@
+{
+  "rows": [
+    {
+      "quantity": 1,
+      "note": "",
+      "id": "p-1"
+    }
+  ],
+  "revert": "e-1",
+  "edits": [
+    {
+      "quantity": 2,
+      "row": "p-1",
+      "id": "e-1"
+    },
+    {
+      "row": "p-1",
+      "note": "pick up",
+      "id": "e-2"
+    }
+  ],
+  "base": 12
+}
