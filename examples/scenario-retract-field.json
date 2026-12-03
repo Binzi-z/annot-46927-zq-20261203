@@ -1,0 +1,19 @@
+{
+  "name": "retract-field-keeps-later-independent-field",
+  "base": 12,
+  "rows": [
+    {"id": "p-1", "quantity": 1, "note": ""}
+  ],
+  "edits": [
+    {"id": "e-1", "row": "p-1", "quantity": 2},
+    {"id": "e-2", "row": "p-1", "note": "pick up"}
+  ],
+  "revert": "e-1",
+  "expect": {
+    "revertOk": true,
+    "finalFields": {
+      "p-1": {"quantity": "1", "note": "pick up"}
+    },
+    "finalOrder": ["p-1"]
+  }
+}

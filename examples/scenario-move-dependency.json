@@ -1,0 +1,31 @@
+{
+  "name": "later-move-depends-on-retracted-move",
+  "rows": [
+    {"id": "r1", "quantity": 1, "note": ""},
+    {"id": "r2", "quantity": 1, "note": ""},
+    {"id": "r3", "quantity": 1, "note": ""},
+    {"id": "r4", "quantity": 1, "note": ""}
+  ],
+  "packages": [
+    {
+      "packageId": "p-move-r2",
+      "author": "Alice",
+      "baseVersion": 0,
+      "edits": [
+        {"id": "e-move-r2-after-r4", "op": "move", "row": "r2", "anchor": "r4", "where": "after"}
+      ]
+    },
+    {
+      "packageId": "p-move-r3",
+      "author": "Bob",
+      "baseVersion": 1,
+      "edits": [
+        {"id": "e-move-r3-after-r2", "op": "move", "row": "r3", "anchor": "r2", "where": "after"}
+      ]
+    }
+  ],
+  "revert": "e-move-r2-after-r4",
+  "expect": {
+    "revertConflict": true
+  }
+}

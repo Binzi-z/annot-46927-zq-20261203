@@ -1,0 +1,29 @@
+{
+  "name": "anchor-deleted-concurrently",
+  "rows": [
+    {"id": "a", "quantity": 1, "note": ""},
+    {"id": "b", "quantity": 1, "note": ""},
+    {"id": "c", "quantity": 1, "note": ""}
+  ],
+  "packages": [
+    {
+      "packageId": "p-delete-a",
+      "author": "Alice",
+      "baseVersion": 0,
+      "edits": [
+        {"id": "e-del-a", "op": "delete", "row": "a"}
+      ]
+    },
+    {
+      "packageId": "p-move-b",
+      "author": "Bob",
+      "baseVersion": 0,
+      "edits": [
+        {"id": "e-move-b-after-a", "op": "move", "row": "b", "anchor": "a", "where": "after"}
+      ]
+    }
+  ],
+  "expect": {
+    "conflictKinds": ["anchor-deleted"]
+  }
+}

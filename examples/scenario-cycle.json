@@ -1,0 +1,30 @@
+{
+  "name": "two-legal-moves-combine-into-cycle",
+  "rows": [
+    {"id": "a", "quantity": 1, "note": ""},
+    {"id": "b", "quantity": 1, "note": ""},
+    {"id": "c", "quantity": 1, "note": ""},
+    {"id": "d", "quantity": 1, "note": ""}
+  ],
+  "packages": [
+    {
+      "packageId": "p-alice",
+      "author": "Alice",
+      "baseVersion": 0,
+      "edits": [
+        {"id": "e1-move-a-after-c", "op": "move", "row": "a", "anchor": "c", "where": "after"}
+      ]
+    },
+    {
+      "packageId": "p-bob",
+      "author": "Bob",
+      "baseVersion": 0,
+      "edits": [
+        {"id": "e2-move-c-after-a", "op": "move", "row": "c", "anchor": "a", "where": "after"}
+      ]
+    }
+  ],
+  "expect": {
+    "conflictKinds": ["order-cycle"]
+  }
+}
